@@ -92,24 +92,26 @@ Skill Score =
 test_cases:
   - id: TC001
     input:
-      patient_info: {...}
-      medications: [...]
+      code: "function add(a, b) { return a + b; }"
+      language: "javascript"
     expected:
-      drug_conflicts: []
-      dosage_check: "valid"
+      summary: "Adds two numbers"
+      complexity: "O(1)"
+      issues: []
     
   - id: TC002
     input:
-      patient_info: {...}
-      medications: ["warfarin", "aspirin"]
+      code: "function sum(arr) { let total = 0; for(let i=0; i<arr.length; i++) { total += arr[i]; } return total; }"
+      language: "javascript"
     expected:
-      drug_conflicts: ["warfarin-aspirin"]
-      dosage_check: "valid"
+      summary: "Sums array elements using loop"
+      complexity: "O(n)"
+      issues: ["can_use_reduce_instead"]
 ```
 
 **执行：**
 ```bash
-skill-eval run --skill=medication_check --dataset=test_cases.yaml
+skill-eval run --skill=code_reviewer --dataset=test_cases.yaml
 ```
 
 ### 方法2: LLM-as-a-Judge（语义质量）
@@ -140,22 +142,22 @@ skill-eval judge --skill=content_writer --config=judge_config.yaml
 ```yaml
 # assertions.yaml
 assertions:
-  - name: drug_exists
-    check: "output.drugs.all(d => d.id in drug_database)"
+  - name: has_required_fields
+    check: "output.summary != null AND output.language != null"
     severity: error
     
-  - name: dosage_valid
-    check: "output.dosage > 0 AND output.dosage < max_dose"
+  - name: complexity_valid
+    check: "output.complexity in ['O(1)', 'O(n)', 'O(n²)', 'O(log n)']"
     severity: error
     
-  - name: has_reference
-    check: "len(output.references) > 0"
+  - name: has_tests_if_complex
+    check: "output.complexity == 'O(1)' OR len(output.test_cases) > 0"
     severity: warning
 ```
 
 **执行：**
 ```bash
-skill-eval verify --skill=prescription_extractor --assertions=assertions.yaml
+skill-eval verify --skill=code_analyzer --assertions=assertions.yaml
 ```
 
 ### 方法4: 环境执行测试 (E2E)
@@ -424,7 +426,7 @@ skill-eval --config=eval_config.yaml --output=report.html
 ### 解读报告
 
 ```
-Skill: prescription_extractor
+Skill: api_documentation_generator
 Overall Score: 87/100 (A级)
 
 详细评分:
@@ -438,8 +440,8 @@ Overall Score: 87/100 (A级)
 └── Reality Alignment: 82/100 ✓
 
 改进建议:
-1. Generalization 偏低: 建议在更多样化数据上测试
-2. 添加更多边界 case 到测试集
+1. Generalization 偏低: 建议在更多样化的 API 类型上测试
+2. 添加更多边界 case 到测试集（如复杂嵌套结构）
 ```
 
 ---
