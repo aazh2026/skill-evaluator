@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "updated_at": "2025-03-23",
+    "sample_size": 100,
+    "source": "github_skill_repositories"
+  },
+  "average_scores": {
+    "overall": 72.5,
+    "by_dimension": {
+      "correctness": 75.0,
+      "completeness": 68.0,
+      "consistency": 78.0,
+      "robustness": 70.0,
+      "generalization": 72.0,
+      "efficiency": 76.0,
+      "composability": 65.0,
+      "verifiability": 58.0,
+      "observability": 74.0,
+      "reality_alignment": 73.0
+    }
+  },
+  "grade_distribution": {
+    "S": { "count": 8, "percentage": 8, "min_score": 90 },
+    "A": { "count": 22, "percentage": 22, "min_score": 80 },
+    "B": { "count": 35, "percentage": 35, "min_score": 70 },
+    "C": { "count": 25, "percentage": 25, "min_score": 60 },
+    "D": { "count": 10, "percentage": 10, "min_score": 0 }
+  },
+  "common_issues": [
+    {
+      "issue": "缺少 input_schema",
+      "frequency": 0.65,
+      "impact": "high",
+      "avg_score_impact": -15
+    },
+    {
+      "issue": "缺少 output_schema",
+      "frequency": 0.60,
+      "impact": "high",
+      "avg_score_impact": -15
+    },
+    {
+      "issue": "缺少 verification",
+      "frequency": 0.75,
+      "impact": "high",
+      "avg_score_impact": -20
+    },
+    {
+      "issue": "描述过于模糊",
+      "frequency": 0.45,
+      "impact": "medium",
+      "avg_score_impact": -8
+    },
+    {
+      "issue": "没有执行步骤",
+      "frequency": 0.40,
+      "impact": "medium",
+      "avg_score_impact": -10
+    }
+  ],
+  "high_performer_characteristics": {
+    "avg_score": 92.0,
+    "common_traits": [
+      "完整的 input/output schema",
+      "3+ 条 verification 规则",
+      "明确的执行步骤",
+      "具体的输入输出示例",
+      "清晰的使用场景"
+    ]
+  }
+}
